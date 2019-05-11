@@ -98,7 +98,7 @@ function criar_produtos(){
  */
 function imprimir_lista_opcoes_produto(){
 
-	 for (i in lista_produtos) {
+	 for (var i = lista_produtos.length - 1; i >= 0; i--) {
 	 	/*  Colocar os produtos dinâmicamente aqui com as funções de manipulação do DOM
 	 	 *  Código : lista_produtos[i].codigo
 	 	 *  Nome do produto : lista_produtos[i].nome
@@ -133,6 +133,9 @@ function limpar_carrinho_compras(pedido){
 	 * Para isso utilize o ID="carrinho-lista-produtos"
 	*/
 
+	var elementos_carrinho = document.getElementById('carrinho-lista-produtos');
+	elementos_carrinho.innerHTML = "";
+
 
 
 }
@@ -148,6 +151,10 @@ function atualizar_total_pedidos(total){
 	 *  1. Recupere a célula que contém o valor total da tabela Lista de Pedidos
 	 *  2. Atualize o valor dessa célula para conter o total
 	 */
+
+	var  total_geral_vendas= document.getElementById('total-geral-vendas');
+	total_geral_vendas.innerHTML = total;
+	 
 
 
 
@@ -258,6 +265,56 @@ function gerar_info_pedido(pedido){
 	 *  10. Adicionar a linha da tabela gerada
 	*/
 
+	//criação tabela
+	var tabela = document.createElement('table');
+	tabela.setAttribute("class","table table-striped");
+
+	for(i in pedido.produtos){
+		//criação linha
+		var linha = document.createElement('tr');
+
+		//coluna 1 contador do item comprado
+		var col1 = document.createElement('td');
+		var contador_item = document.createTextNode(i);
+		col1.appendChild(contador_item);
+		linha.appendChild(col1);
+
+		//coluna 2 codigo produto comprado
+		var col2 = document.createElement('td');
+		var codigo_produto = document.createTextNode(pedido.produtos[i].codigo);
+		col2.appendChild(codigo_produto);
+		linha.appendChild(col2);
+
+		//coluna 3 nome do produto comprado
+		var col3 = document.createElement('td');
+		var nome_produto = document.createTextNode(pedido.produtos[i].nome);
+		col3.appendChild(nome_produto);
+		linha.appendChild(col3);
+
+		//coluna 4 preco unitario
+		var col4 = document.createElement('td');
+		var preco_unitario_produto = document.createTextNode(pedido.produtos[i].preco);
+		col4.appendChild(preco_unitario_produto);
+
+		//coluna 5 quantidade comprada produto
+		var col5 =   document.createElement('td');
+		var quantidade_comprada_produto =  document.createTextNode(pedido.quantidades[i]);
+		col5.appendChild(quantidade_comprada_produto);
+		linha.appendChild(col5);
+
+		//coluna 6 total comprado do produto
+		var col6 =   document.createElement('td');
+		var total_comprado_produto = document.createTextNode(Number(pedido.produtos[i].preco)*Number(pedido.quantidades[i]));
+		col6.appendChild(total_comprado_produto);
+		linha.appendChild(col6);
+
+
+		tabela.appendChild(linha);
+
+	}
+	
+
+
 
 
 
@@ -267,6 +324,8 @@ function gerar_info_pedido(pedido){
 	 *  Exemplo:
 	 *  return tabela_produtos_pedido;
 	 */
+
+	 return tabela;
 
 
 
@@ -291,6 +350,10 @@ function inserir_total_pedido_no_carrinho(total){
 	 */
 
 
+	 //linha da 	
+	 var linha = document.createElement('td');
+
+
 
 }
 
@@ -313,6 +376,41 @@ function criar_item_tabela_carrinho_compras(numero_item, produto, quantidade){
 	 *  8. Incluir as células na linha
 	 *  9. Adicionar a linha no corpo da tabela que está no código HTML com ID="carrinho-lista-produtos"
 	 */
+
+	 var linha = document.createElement('tr');
+	 //coluna 1 carrinho
+	 var col1 = document.createElement('td');
+	 var contador_item = document.createTextNode(numero_item);
+	 col1.appendChild(contador_item);
+	 linha.appendChild(col1);
+	 //coluna 2 carrinho
+	 var col2 = document.createElement('td');
+	 var codigo_produto = document.createTextNode(produto.codigo);
+	 col2.appendChild(codigo_produto);
+	 linha.appendChild(col2);
+	 //coluna 3 carrinho
+	 var col3 = document.createElement('td');
+	 var nome_produto = document.createTextNode(produto.nome);
+	 col3.appendChild(nome_produto);
+	 linha.appendChild(col3);
+	 //coluna 4 carrinho
+	 var col4 = document.createElement('td');
+	 var valor_unitario_produto = document.createTextNode(produto.preco);
+	 col4.appendChild(valor_unitario_produto);
+	 linha.appendChild(col4);
+	 //coluna 5 carrinho
+	 var col5 = document.createElement('td');
+	 var quantidade_comprada = document.createTextNode(quantidade);
+	 col5.appendChild(quantidade_comprada);
+	 linha.appendChild(col5);
+	 //coluna 6 carrinho
+	 var col6 = document.createElement('td');
+	 var total_comprado_produto = document.createTextNode(Number(quantidade) * Number(produto.preco));
+	 col6.appendChild(total_comprado_produto);
+	 linha.appendChild(col6);
+
+
+	 document.getElementById('carrinho-lista-produtos').appendChild(linha);
 
 
 
@@ -341,6 +439,26 @@ function criar_item_tabela_lista_pedidos(codigo, total){
 	 *  O valor 10.00 representa o valor do pedido que está na variável 'total'
 	 *  que foi recebida por parâmetro.
 	 */
+	 var linha = document.createElement('tr');
+	 //coluna 1
+	 var col1 = document.createElement('td');
+	 var link = document.createElement('a');
+	 link.setAttribute("data-toggle","modal");
+	 link.setAttribute("href","#modal-pedido-2");
+	 var codigo_pedido = document.createTextNode(codigo);
+	 link.appendChild(codigo_pedido);
+	 col1.appendChild(link);
+	 linha.appendChild(col1);
+	 // coluna 2
+	 var col2 = document.createElement('tr');
+	 var var_total_pedido = document.createTextNode(total);
+	 col2.appendChild(var_total_pedido);
+	 linha.appendChild(col2);
+
+
+ document.getElementById('lista-pedidos').appendChild(linha);
+
+
 
 
 
